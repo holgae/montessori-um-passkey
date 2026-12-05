@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Montessori Wiki – Passkey-Anmeldung
  * Description: Ergänzt Ultimate-Member-Formular 6 um die Passkey-Anmeldung von WP 2FA.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires PHP: 7.4
  */
 
@@ -27,7 +27,7 @@ function add_button( $output, $tag, $attributes ) {
 		return $output;
 	}
 
-	wp_enqueue_script( 'montessori-um-passkey', plugins_url( 'passkey.js', __FILE__ ), array(), '0.1.0', true );
+	wp_enqueue_script( 'montessori-um-passkey', plugins_url( 'passkey.js', __FILE__ ), array(), '0.1.1', true );
 
 	return '<div class="montessori-passkey" data-request="' . esc_url( rest_url( REQUEST_ROUTE ) )
 		. '" data-response="' . esc_url( rest_url( RESPONSE_ROUTE ) ) . '" data-home="'

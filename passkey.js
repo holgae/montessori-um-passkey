@@ -5,6 +5,10 @@
         return;
     }
 
+    function toBase64Url(value) {
+        return value.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
     async function post(url, data) {
         const endpoint = new URL(url, location.href);
         if (endpoint.origin !== location.origin) throw new Error();
@@ -47,7 +51,14 @@
             try {
                 const { options, request_id } = await post(section.dataset.request, { user });
                 const assertion = await navigator.credentials.get({
-                    publicKey: credential.parseRequestOptionsFromJSON(options),
+                    publicKey: credential.parseRequestOptionsFromJSON({
+                        ...options,
+                        challenge: toBase64Url(options.challenge),
+                        allowCredentials: options.allowCredentials?.map((entry) => ({
+                            ...entry,
+                            id: toBase64Url(entry.id),
+                        })),
+                    }),
                 });
                 if (!assertion) throw new Error();
 
